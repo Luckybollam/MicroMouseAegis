@@ -5,7 +5,6 @@
 Designed in KiCad, starting from the IEEE@UCI kit-mouse template. I'm the team's only member, so I'm doing the board, the assembly and the firmware myself.
 
 ![Aegis PCB layout](bloo.png)
-<!-- TODO: replace with a 3D render or layout screenshot from the img/ folder -->
 
 ## Status
 
@@ -15,13 +14,16 @@ Designed in KiCad, starting from the IEEE@UCI kit-mouse template. I'm the team's
 | PCB layout | Done: passes DRC with 0 errors or violations ([DRC.rpt](DRC.rpt)) |
 | Fabrication and assembly | TODO |
 | Firmware and flood-fill maze solver (C++) | In progress |
+| Fabrication and assembly | Not started |
 
 ## Hardware
 
-- **Microcontroller:** Fanstel BC832 module (nRF52832, Bluetooth LE), with a custom symbol in [`BC832.kicad_sym`](BC832.kicad_sym)
-- **Wall sensing:** IR distance sensors, placed equidistant and symmetrical across the front of the board so left and right readings match
-- **Motors and drivers:** TODO (part numbers)
-- **Power:** TODO (battery and regulator)
+- **Microcontroller:** STM32F103 "Blue Pill" board, programmed over an SWD header
+- **Bluetooth:** Fanstel BC832 module (nRF52832, Bluetooth LE) with a 32.768 kHz crystal; custom symbol in [`BC832.kicad_sym`](BC832.kicad_sym)
+- **Wall sensing:** 4 IR emitter-receiver pairs (Osram SFH4545 IR LEDs and Vishay TEFT4300 phototransistors), with the emitters switched by MOSFETs. They're placed equidistant and symmetrical across the front of the board so left and right readings match.
+- **Motor driver:** L293D dual H-bridge driving two motors through 6-pin JST-SH connectors
+- **Power:** battery on an XT30 connector with a slide power switch, an LM1085 5 V regulator and an NCP161 3.3 V regulator
+- **Other:** 3 status LEDs and test points for battery, 5 V, 3.3 V and ground
 
 ## My changes to the kit design
 
@@ -30,7 +32,6 @@ Designed in KiCad, starting from the IEEE@UCI kit-mouse template. I'm the team's
 - Drew the board outline
 - Ran design rule checks until the layout had 0 errors or violations
 
-<!-- TODO: add anything else you changed (routing, parts, board shape) -->
 
 ## Maze solving (in progress)
 
