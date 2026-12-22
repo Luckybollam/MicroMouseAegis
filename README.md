@@ -4,7 +4,7 @@
 
 Designed in KiCad, starting from the IEEE@UCI kit-mouse template. I'm the team's only member, so I'm doing the board, the assembly and the firmware myself.
 
-![Aegis PCB layout](img/TODO.png)
+![Aegis PCB layout](bloo.png)
 <!-- TODO: replace with a 3D render or layout screenshot from the img/ folder -->
 
 ## Status
